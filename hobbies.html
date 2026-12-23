@@ -3,12 +3,13 @@ layout: default
 title: Hobbies
 nav: hobbies
 heading: hobbies_title
+lead: hobbies_sub
 permalink: /hobbies/
 description: Hobbies of Rodrigo Lopes — what I do away from the keyboard.
 ---
 {%- include sorted.html collection="hobbies" -%}
 {%- assign _all_tags = sorted_items | map: 'tags' | join: ',' | split: ',' | uniq -%}
-<p class="lead">{% include t.html k="hobbies_sub" %}</p>
+<section class="section container">
 {%- if _all_tags.size > 1 %}
 <div class="filters" role="group" aria-label="Filter">
   <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">{% include t.html k="hobbies_all" %}</button>
@@ -36,3 +37,4 @@ description: Hobbies of Rodrigo Lopes — what I do away from the keyboard.
   </a>
   {%- endfor %}
 </div>
+</section>

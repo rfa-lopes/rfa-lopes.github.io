@@ -3,26 +3,27 @@ layout: default
 title: Contacts
 nav: contacts
 heading: contacts_title
+lead: contacts_sub
 permalink: /contacts/
 description: Contact Rodrigo Lopes — e-mail, LinkedIn, GitHub and social networks.
 ---
-<p class="lead">{% include t.html k="contacts_sub" %}</p>
-
-<ul class="list">
+<section class="section container">
+<div class="tile-grid">
   {%- for c in site.data.contacts -%}
   {%- if c.show != false -%}
   {%- if c.url and c.url != '' %}
-  <li><a class="row" href="{{ c.url }}"{% unless c.url contains 'mailto:' or c.url contains 'tel:' %} target="_blank" rel="noopener"{% endunless %}>
-    <span class="row-icon">{% include icon.html name=c.icon %}</span>
-    <span class="row-text"><small>{% include i18n.html en=c.label.en pt=c.label.pt %}</small><strong>{{ c.value }}</strong></span>
-    {% include icon.html name="chevron-right" class="row-go" %}
-  </a></li>
+  <a class="tile reveal" href="{{ c.url }}"{% unless c.url contains 'mailto:' or c.url contains 'tel:' %} target="_blank" rel="noopener"{% endunless %}>
+    <span class="tile-icon">{% include icon.html name=c.icon %}</span>
+    <span class="tile-text"><small>{% include i18n.html en=c.label.en pt=c.label.pt %}</small><strong>{{ c.value }}</strong></span>
+    {% include icon.html name="chevron-right" class="tile-go" %}
+  </a>
   {%- else %}
-  <li><div class="row">
-    <span class="row-icon">{% include icon.html name=c.icon %}</span>
-    <span class="row-text"><small>{% include i18n.html en=c.label.en pt=c.label.pt %}</small><strong>{{ c.value }}</strong></span>
-  </div></li>
+  <div class="tile reveal">
+    <span class="tile-icon">{% include icon.html name=c.icon %}</span>
+    <span class="tile-text"><small>{% include i18n.html en=c.label.en pt=c.label.pt %}</small><strong>{{ c.value }}</strong></span>
+  </div>
   {%- endif -%}
   {%- endif -%}
   {%- endfor %}
-</ul>
+</div>
+</section>

@@ -1,0 +1,12 @@
+{%- comment -%}
+  Gradient header of the section pages. In the page's front matter:
+    heading: experience_title   lead: experience_sub     (keys of admin/_data/ui.yml)
+{%- endcomment -%}
+<header class="page-head">
+  <div class="container">
+    <h1>{% include t.html k=page.heading %}</h1>
+    {%- if page.lead %}
+    <p class="lead">{% include t.html k=page.lead %}</p>
+    {%- endif %}
+  </div>
+</header>

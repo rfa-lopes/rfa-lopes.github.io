@@ -3,14 +3,14 @@ layout: default
 title: Experience
 nav: experience
 heading: experience_title
+lead: experience_sub
 permalink: /experience/
 description: Professional experience of Rodrigo Lopes — jobs, own projects and businesses.
 ---
 {%- include sorted.html collection="experience" -%}
 {%- assign _n_own = sorted_items | where: 'track', 'own' | size -%}
 {%- assign _n_emp = sorted_items.size | minus: _n_own -%}
-<p class="lead">{% include t.html k="experience_sub" %}</p>
-
+<section class="section container">
 <div class="track-bar" data-active="employee">
   <div class="track-switch" role="tablist" aria-label="Timeline view" aria-controls="timeline">
     <span class="track-thumb" aria-hidden="true"></span>
@@ -28,3 +28,4 @@ description: Professional experience of Rodrigo Lopes — jobs, own projects and
 </div>
 
 {% include timeline.html collection="experience" tracks=true %}
+</section>

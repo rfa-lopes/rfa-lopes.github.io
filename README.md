@@ -10,7 +10,7 @@ Plain CSS and vanilla JS — there is no build step besides Jekyll itself.
 - **Education:** timeline with the degree, certificates and school; university projects and the thesis are cards inside the degree page.
 - **Hobbies:** cards with tags (federated, hobby, past …), dates and filters.
 - **Every item has its own page** with description, highlights, tech chips, links, photos and videos.
-- **Same look as the CV:** gradient band, round photo, sand sidebar (contacts, main stack, education, languages, interests) and white column. The palette lives in the tokens at the top of `assets/css/main.css`.
+- **Same visual identity as the CV, but a website:** it shares the CV's palette (navy, earth, sand), type, section icons and timeline; layout and content are the site's own. The palette lives in the tokens at the top of `assets/css/main.css`.
 - **Bilingual** (EN / PT button) and **light / dark** theme (light, the CV colours, by default), responsive, no cookies of its own.
 
 ## Editing the content
@@ -61,7 +61,7 @@ To undo a bad deploy: `git revert <merge-commit>` and push.
 ```
 _config.yml        site settings, collections (admin/_experience, _education, _hobbies), data_dir = admin/_data
 _layouts/          default.html (page shell) · detail.html (item page)
-_includes/         header, band (title), sidebar, footer, pager, timeline, tags, icons, i18n helpers, sorting ...
+_includes/         header, page-head (title), footer, pager, timeline, tags, icons, i18n helpers, sorting ...
 assets/            css/main.css · js/main.js · favicon
 admin/             ← content you edit (see admin/README.md)
 images/            ← pictures, videos, logos (see images/README.md)

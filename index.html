@@ -3,48 +3,98 @@ layout: default
 nav: home
 ---
 {%- assign prof = site.data.profile -%}
-<section class="block">
-  {% include heading.html icon="user" k="home_summary" %}
-  <p class="summary">{% include i18n.html en=prof.summary.en pt=prof.summary.pt %}</p>
-  <div class="actions">
-    <a class="btn btn--primary" href="{{ '/experience/' | relative_url }}">{% include t.html k="cta_experience" %}</a>
-    <a class="btn" href="{{ '/contacts/' | relative_url }}">{% include t.html k="cta_contact" %}</a>
-    {%- if prof.cv_url and prof.cv_url != '' %}
-    <a class="btn" href="{{ prof.cv_url | relative_url }}" download>CV</a>
-    {%- endif %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1><span class="hello">{% include t.html k="hello" %}</span> {{ prof.name }}</h1>
+      <p class="hero-role">{% include i18n.html en=prof.title.en pt=prof.title.pt %} <span class="sep">|</span> {% include i18n.html en=prof.tagline.en pt=prof.tagline.pt %}</p>
+      <p class="hero-summary">{% include i18n.html en=prof.summary.en pt=prof.summary.pt %}</p>
+      <div class="actions">
+        <a class="btn btn--light" href="{{ '/experience/' | relative_url }}">{% include t.html k="cta_experience" %}</a>
+        <a class="btn btn--glass" href="{{ '/contacts/' | relative_url }}">{% include t.html k="cta_contact" %}</a>
+        {%- if prof.cv_url and prof.cv_url != '' %}
+        <a class="btn btn--glass" href="{{ prof.cv_url | relative_url }}" download>CV</a>
+        {%- endif %}
+      </div>
+      {% include social.html %}
+    </div>
+    <div class="photo"><img src="{{ prof.photo | relative_url }}" alt="{{ prof.name }}" width="640" height="640" fetchpriority="high"></div>
   </div>
-  {%- if prof.highlights %}
+</section>
+
+{%- if prof.highlights %}
+<div class="container">
   <ul class="stats">
     {%- for h in prof.highlights %}
     <li><strong>{{ h.value }}</strong><span>{% include i18n.html en=h.label.en pt=h.label.pt %}</span></li>
     {%- endfor %}
   </ul>
-  {%- endif %}
-</section>
+</div>
+{%- endif %}
 
-<section class="block">
-  <div class="block-head">
+<section class="section container">
+  <div class="section-head">
     <div>
       {% include heading.html icon="briefcase" k="home_latest" %}
       <p class="sub">{% include t.html k="home_latest_sub" %}</p>
     </div>
     <a class="more" href="{{ '/experience/' | relative_url }}">{% include t.html k="see_all" %}{% include icon.html name="chevron-right" %}</a>
   </div>
-  {% include timeline.html collection="experience" limit=3 %}
+  {%- include sorted.html collection="experience" %}
+  <div class="card-grid">
+    {%- for item in sorted_items limit: 3 %}
+    <a class="card reveal" href="{{ item.url | relative_url }}">
+      {% include media.html item=item class="card-media" %}
+      <div class="card-body">
+        <div class="tags">{% include tags.html tags=item.tags %}</div>
+        <h3>{% include title.html item=item %}</h3>
+        <p class="card-role">{% include i18n.html en=item.subtitle pt=item.subtitle_pt %}</p>
+        <p class="card-date">{% include period.html start=item.start end=item.end %}</p>
+        <p class="card-text">{% include i18n.html en=item.summary pt=item.summary_pt %}</p>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
 </section>
 
-<section class="block">
-  {% include heading.html icon="grid" k="home_explore" %}
-  <p class="sub">{% include t.html k="home_explore_sub" %}</p>
-  <ul class="list">
+<section class="section container">
+  <div class="section-head">
+    <div>
+      {% include heading.html icon="grid" k="home_explore" %}
+      <p class="sub">{% include t.html k="home_explore_sub" %}</p>
+    </div>
+  </div>
+  <div class="tile-grid">
     {%- for item in site.data.nav -%}
     {%- if item.key != 'home' and item.show != false %}
-    <li><a class="row" href="{{ item.url | relative_url }}">
-      <span class="row-icon">{% include icon.html name=item.icon %}</span>
-      <span class="row-text"><strong>{% include i18n.html en=item.label.en pt=item.label.pt %}</strong><small>{% include i18n.html en=item.desc.en pt=item.desc.pt %}</small></span>
-      {% include icon.html name="chevron-right" class="row-go" %}
-    </a></li>
+    <a class="tile reveal" href="{{ item.url | relative_url }}">
+      <span class="tile-icon">{% include icon.html name=item.icon %}</span>
+      <span class="tile-text"><strong>{% include i18n.html en=item.label.en pt=item.label.pt %}</strong><small>{% include i18n.html en=item.desc.en pt=item.desc.pt %}</small></span>
+      {% include icon.html name="chevron-right" class="tile-go" %}
+    </a>
     {%- endif -%}
     {%- endfor %}
-  </ul>
+  </div>
+</section>
+
+<section class="section container split">
+  <div class="panel">
+    {% include heading.html icon="code" k="home_stack" %}
+    <p class="sub">{% include t.html k="home_stack_sub" %}</p>
+    <ul class="skills">
+      {%- for g in site.data.skills -%}
+      {%- for s in g.items -%}
+      {%- if s.core %}{% include skill.html s=s %}{% endif -%}
+      {%- endfor -%}
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="panel">
+    {% include heading.html icon="compass" k="home_interests" %}
+    <ul class="chips chips--lg">
+      {%- for i in prof.interests %}
+      <li>{% include i18n.html en=i.en pt=i.pt %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
 </section>

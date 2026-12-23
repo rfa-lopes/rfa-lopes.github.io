@@ -24,7 +24,7 @@
 {%- else -%}
   {%- assign _prev = _below -%}{%- assign _next = _above -%}
 {%- endif -%}
-<nav class="pager" aria-label="Pagination">
+<nav class="container pager" aria-label="Pagination">
   {%- if _prev %}
   <a class="pager-link" href="{{ _prev.url | relative_url }}">{% include icon.html name="chevron-left" %}<span><small>{% include t.html k="previous" %}</small>{% include title.html item=_prev %}</span></a>
   {%- endif %}

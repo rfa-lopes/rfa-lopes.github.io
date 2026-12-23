@@ -2,12 +2,15 @@
 layout: default
 ---
 {%- comment -%}
-  Dedicated page for one experience / education / hobby item (title, chips, links and pager come from the shell:
-  band.html, sidebar.html and pager.html).
+  Dedicated page for one experience / education / hobby item.
   The item's text comes from its file in admin/_experience, admin/_education or admin/_hobbies.
 {%- endcomment -%}
 {%- assign _col = page.collection -%}
 {%- if _col == 'hobbies' -%}{%- assign _since = true -%}{%- endif -%}
+{%- assign _back_key = 'back_' | append: _col -%}
+{%- if page.parent -%}
+  {%- for _pd in site[_col] -%}{%- if _pd.slug == page.parent -%}{%- assign _parent_doc = _pd -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
 {%- assign _is_logo = false -%}
 {%- if page.cover_fit == 'contain' or page.cover_bg -%}{%- assign _is_logo = true -%}{%- endif -%}
 
@@ -17,35 +20,45 @@ layout: default
 {%- assign _parts = _body | split: '<!--pt-->' -%}
 
 <article class="detail">
-  <header class="detail-head">
-    {%- if page.cover and _is_logo %}
-    {% include media.html item=page class="app-icon" %}
-    {%- endif %}
-    <div>
-      <div class="tags">{% include tags.html tags=page.tags %}</div>
-      <ul class="meta">
-        {%- capture _when %}{% include period.html start=page.start end=page.end since=_since custom=page.period custom_pt=page.period_pt %}{% endcapture %}
-        {%- assign _when = _when | strip %}
-        {%- if _when != '' %}
-        <li>{% include icon.html name="calendar" %}<span>{{ _when }}</span></li>
+  <header class="page-head">
+    <div class="container detail-head{% if page.cover and _is_logo == false %} has-photo{% endif %}">
+      <div>
+        {%- if _parent_doc %}
+        <a class="back-link" href="{{ _parent_doc.url | relative_url }}">{% include icon.html name="chevron-left" %}{% include title.html item=_parent_doc %}</a>
+        {%- else %}
+        <a class="back-link" href="{{ '/' | append: _col | append: '/' | relative_url }}">{% include icon.html name="chevron-left" %}{% include t.html k=_back_key %}</a>
         {%- endif %}
-        {%- if page.location and page.location != '' %}
-        <li>{% include icon.html name="map-pin" %}<span>{{ page.location }}</span></li>
+        <h1>{% include title.html item=page %}</h1>
+        {%- if page.subtitle %}
+        <p class="detail-sub">{% include i18n.html en=page.subtitle pt=page.subtitle_pt %}</p>
         {%- endif %}
-      </ul>
+        <ul class="meta">
+          <li class="tags">{% include tags.html tags=page.tags %}</li>
+          {%- capture _when %}{% include period.html start=page.start end=page.end since=_since custom=page.period custom_pt=page.period_pt %}{% endcapture %}
+          {%- assign _when = _when | strip %}
+          {%- if _when != '' %}
+          <li>{% include icon.html name="calendar" %}<span>{{ _when }}</span></li>
+          {%- endif %}
+          {%- if page.location and page.location != '' %}
+          <li>{% include icon.html name="map-pin" %}<span>{{ page.location }}</span></li>
+          {%- endif %}
+        </ul>
+        {%- if page.summary %}
+        <p class="lead">{% include i18n.html en=page.summary pt=page.summary_pt %}</p>
+        {%- endif %}
+      </div>
+      {%- if page.cover and _is_logo %}
+      {% include media.html item=page class="app-icon" %}
+      {%- elsif page.cover %}
+      <figure class="detail-cover"><img src="{{ page.cover | relative_url }}" alt="{{ page.title }}"></figure>
+      {%- endif %}
     </div>
   </header>
 
-  {%- if page.summary %}
-  <p class="lead">{% include i18n.html en=page.summary pt=page.summary_pt %}</p>
-  {%- endif %}
-
-  {%- if page.cover and _is_logo == false %}
-  <figure class="detail-cover"><img src="{{ page.cover | relative_url }}" alt="{{ page.title }}"></figure>
-  {%- endif %}
-
+  <div class="container detail-grid">
+  <div class="detail-main">
   {%- if page.highlights %}
-  <section class="block">
+  <section class="panel">
     {% include heading.html icon="star" k="highlights" %}
     <ul class="bullets">
       {%- for h in page.highlights %}
@@ -57,7 +70,7 @@ layout: default
 
   {%- assign _has_body = _body | strip | size -%}
   {%- if _has_body > 0 %}
-  <section class="block">
+  <section class="panel">
     {%- if _parts.size > 1 %}
     <div class="prose" data-l="en">{{ _parts[0] }}</div>
     <div class="prose" data-l="pt">{{ _parts[1] }}</div>
@@ -70,7 +83,7 @@ layout: default
   {%- include sorted.html collection='education' %}
   {%- assign _kids = sorted_items | where: 'parent', page.slug %}
   {%- if _kids.size > 0 and _col == 'education' %}
-  <section class="block">
+  <section class="panel">
     {% include heading.html icon="code" k="related_projects" %}
     <div class="mini-grid">
       {%- for rel in _kids %}
@@ -88,7 +101,7 @@ layout: default
   {%- endif %}
 
   {%- if page.videos %}
-  <section class="block">
+  <section class="panel">
     {% include heading.html icon="play" k="videos" %}
     <div class="video-grid">
       {%- for v in page.videos %}
@@ -104,7 +117,7 @@ layout: default
   {%- endif %}
 
   {%- if page.gallery %}
-  <section class="block">
+  <section class="panel">
     {% include heading.html icon="image" k="gallery" %}
     <div class="gallery">
       {%- for g in page.gallery %}
@@ -118,4 +131,29 @@ layout: default
     </div>
   </section>
   {%- endif %}
+  </div>
+
+  {%- if page.tech or page.links %}
+  <aside class="detail-side">
+    {%- if page.tech %}
+    <section class="panel">
+      <h2 class="h">{% include icon.html name="layers" %}<span>{% if page.tech_label %}{% include i18n.html en=page.tech_label pt=page.tech_label_pt %}{% else %}{% include t.html k="tech_stack" %}{% endif %}</span></h2>
+      <ul class="chips">{% for tech in page.tech %}<li>{% if tech.en %}{% include i18n.html en=tech.en pt=tech.pt %}{% else %}{{ tech }}{% endif %}</li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+    {%- if page.links %}
+    <section class="panel">
+      {% include heading.html icon="link" k="links" %}
+      <ul class="link-list">
+        {%- for l in page.links %}
+        <li><a href="{{ l.url }}" target="_blank" rel="noopener"><span>{% include i18n.html en=l.label pt=l.label_pt %}</span>{% include icon.html name="external" %}</a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+  </aside>
+  {%- endif %}
+  </div>
+
+  {% include pager.html %}
 </article>

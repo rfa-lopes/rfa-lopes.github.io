@@ -3,15 +3,16 @@ layout: default
 title: Hard Skills
 nav: skills
 heading: skills_title
+lead: skills_sub
 permalink: /skills/
 description: Hard skills of Rodrigo Lopes — languages, frameworks, databases, DevOps and tools.
 ---
-<p class="lead">{% include t.html k="skills_sub" %}</p>
+<section class="section container">
 <p class="legend"><span class="legend-mark">Aa</span>{% include t.html k="skills_legend" %}</p>
 
 <div class="skill-groups">
   {%- for g in site.data.skills %}
-  <section class="group reveal">
+  <section class="panel reveal">
     <h2>{% include i18n.html en=g.group.en pt=g.group.pt %}</h2>
     <ul class="skills">
       {%- for s in g.items %}{% include skill.html s=s %}{% endfor %}
@@ -19,3 +20,4 @@ description: Hard skills of Rodrigo Lopes — languages, frameworks, databases, 
   </section>
   {%- endfor %}
 </div>
+</section>

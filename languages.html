@@ -3,14 +3,14 @@ layout: default
 title: Languages
 nav: languages
 heading: languages_title
+lead: languages_sub
 permalink: /languages/
 description: Languages spoken by Rodrigo Lopes.
 ---
-<p class="lead">{% include t.html k="languages_sub" %}</p>
-
+<section class="section container">
 <div class="lang-grid">
   {%- for l in site.data.languages %}
-  <article class="group lang-card reveal">
+  <article class="panel lang-card reveal">
     <div class="lang-top">
       <h2>{% include i18n.html en=l.name.en pt=l.name.pt %}</h2>
       {%- if l.cefr %}<span class="cefr">{{ l.cefr }}</span>{% endif %}
@@ -23,3 +23,4 @@ description: Languages spoken by Rodrigo Lopes.
   </article>
   {%- endfor %}
 </div>
+</section>

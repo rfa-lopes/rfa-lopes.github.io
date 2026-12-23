@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────
-#  CONTACTS — shown on the Contacts tab, in the footer and in the sidebar.
+#  CONTACTS — shown on the Contacts tab, in the footer and in the hero.
 #  Set `show: false` to hide one without deleting it.
-#  `hero: true` also puts it in the sidebar and in the footer icons.
+#  `hero: true` also puts the icon in the home page header.
 #
 #  icon: mail | linkedin | github | instagram | facebook | map-pin | globe | phone
 #

@@ -14,7 +14,6 @@ skip:     { en: "Skip to content", pt: "Saltar para o conteúdo" }
 menu:     { en: "Menu",            pt: "Menu" }
 
 # Home
-home_summary:     { en: "Summary",              pt: "Resumo" }
 hello:            { en: "Hi, I'm",              pt: "Olá, chamo-me" }
 cta_experience:   { en: "View my experience",   pt: "Ver a minha experiência" }
 cta_contact:      { en: "Get in touch",         pt: "Falar comigo" }
