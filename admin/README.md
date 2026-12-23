@@ -5,7 +5,7 @@ Tudo o que é conteúdo está aqui. Não precisas de mexer em HTML/CSS.
 ```
 admin/
 ├── _data/                  ← conteúdo "estático" (ficheiros .yml)
-│   ├── profile.yml         nome, foto, resumo, destaques da home, interesses
+│   ├── profile.yml         nome, foto, resumo, destaques da home, interesses, data de atualização do rodapé
 │   ├── contacts.yml        contactos e redes sociais
 │   ├── skills.yml          hard skills (a stack principal tem core: true)
 │   ├── languages.yml       línguas

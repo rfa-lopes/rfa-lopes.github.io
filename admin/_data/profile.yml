@@ -61,3 +61,7 @@ interests:
 # Optional: link to a downloadable CV (leave empty to hide the button).
 # Careful: if the PDF has your phone number, anyone can download it from the public site.
 cv_url: ""
+
+# "Last updated" date in the footer, as "YYYY-MM-DD" (in quotes). It only changes when you change it here.
+# Leave empty ("") to show the date of the last publish automatically.
+updated: "2026-10-14"

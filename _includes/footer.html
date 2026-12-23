@@ -1,6 +1,8 @@
+{%- assign _updated = site.data.profile.updated -%}
+{%- if _updated == nil or _updated == '' -%}{%- assign _updated = site.time -%}{%- endif -%}
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>&copy; {{ site.time | date: "%Y" }} {{ site.data.profile.name }} · {% include t.html k="updated" %} {{ site.time | date: "%d/%m/%Y" }}</p>
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.data.profile.name }} · {% include t.html k="updated" %} {{ _updated | date: "%d/%m/%Y" }}</p>
     {% include social.html %}
     <a class="footer-badge" target="_blank" rel="noopener" href="https://www.zaask.pt/user/rfalopes"><img src="https://www.zaask.pt/widget?user=994952&widget=pro-findme" alt="Zaask" /></a>
   </div>
