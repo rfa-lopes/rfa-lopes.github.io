@@ -1,8 +1,8 @@
 ---
 title: Corkified
 title_pt: Corkified
-subtitle: Backend Developer
-subtitle_pt: Backend Developer
+subtitle: AI Software Engineer
+subtitle_pt: AI Software Engineer
 track: employee                 # employee = job in IT for a company | own = own project / business
 tags: [job]
 start: "2026-06"
@@ -11,8 +11,8 @@ location: ""
 cover: /images/experience/corkified/logo.png
 cover_fit: contain
 cover_bg: "#000000"             # background colour of the logo file, so it shows whole and seamless
-summary: Backend developer at Corkified, the Portuguese wine-tech startup behind an NFC smart cork — mobile-app (Ionic) and back-office features, plus an AI-agent knowledge system (RAG).
-summary_pt: Backend developer na Corkified, a startup portuguesa de wine-tech por trás de uma rolha inteligente com NFC — funcionalidades na app móvel (Ionic) e no backoffice, e um sistema de conhecimento para agentes de IA (RAG).
+summary: AI Software Engineer at Corkified, the Portuguese wine-tech startup behind an NFC smart cork — mobile-app (Ionic) and back-office features, plus an AI-agent knowledge system (RAG).
+summary_pt: AI Software Engineer na Corkified, a startup portuguesa de wine-tech por trás de uma rolha inteligente com NFC — funcionalidades na app móvel (Ionic) e no backoffice, e um sistema de conhecimento para agentes de IA (RAG).
 highlights:
   - en: "Delivered features in the mobile app (Ionic, for iOS and Android)."
     pt: "Entreguei funcionalidades na app móvel (Ionic, para iOS e Android)."
@@ -31,7 +31,7 @@ links:
     label_pt: Corkified na App Store
     url: https://apps.apple.com/app/corkified/id6738606770
 ---
-Since June 2026 I have been a **backend developer at [Corkified](https://corkified.com)**, where I have worked on a bit of everything.
+Since June 2026 I have been an **AI Software Engineer at [Corkified](https://corkified.com)**, where I have worked on a bit of everything.
 
 ## The company
 
@@ -50,7 +50,7 @@ Since June 2026 I have been a **backend developer at [Corkified](https://corkifi
 
 <!--pt-->
 
-Desde junho de 2026 sou **backend developer na [Corkified](https://corkified.com)**, onde já fiz um pouco de tudo.
+Desde junho de 2026 sou **AI Software Engineer na [Corkified](https://corkified.com)**, onde já fiz um pouco de tudo.
 
 ## A empresa
 

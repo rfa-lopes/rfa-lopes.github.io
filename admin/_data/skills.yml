@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-#  HARD SKILLS — shown on the Hard Skills tab and (core ones) on the home page
+#  HARD SKILLS — shown on the Hard Skills tab and (core ones) in the sidebar
 #
 #  core: true   → highlighted as "main stack"  (the underlined ones in your CV)
 #  icon: slug from https://devicon.dev (optional; shows the technology logo)
@@ -11,8 +11,20 @@
   items:
     - { name: Claude Code, img: /images/icons/claude-code.svg, core: true }
     - { name: OpenCode, img: /images/icons/opencode.svg }
-    - { name: Gemini File Search, img: /images/icons/gemini.svg }
+    - { name: RAG (Gemini File Search), img: /images/icons/gemini.svg }
+    - { name: MCP }
+    - { name: LiteLLM }
+    - { name: Cloudflare AI, icon: cloudflare }
     - { name: Lovable, img: /images/icons/lovable.svg }
+
+- group: { en: Infrastructure, pt: Infraestrutura }
+  items:
+    - { name: Supabase, icon: supabase, core: true }
+    - { name: Cloudflare, icon: cloudflare, core: true }
+    - { name: DigitalOcean, icon: digitalocean }
+    - { name: Firebase, icon: firebase }
+    - { name: Vercel, icon: vercel }
+    - { name: Netlify, icon: netlify }
 
 - group: { en: Programming languages, pt: Linguagens de programação }
   items:
@@ -39,7 +51,6 @@
 - group: { en: Back-end, pt: Back-end }
   items:
     - { name: Spring Boot, icon: spring, core: true }
-    - { name: Firebase, icon: firebase }
     - { name: Hibernate, icon: hibernate }
     - { name: Mockito }
     - { name: JPA }
@@ -49,9 +60,9 @@
 
 - group: { en: Databases, pt: Bases de dados }
   items:
-    - { name: MariaDB, icon: mariadb, core: true }
+    - { name: MariaDB, icon: mariadb }
     - { name: MongoDB, icon: mongodb, core: true }
-    - { name: Redis, icon: redis, core: true }
+    - { name: Redis, icon: redis }
     - { name: MySQL, icon: mysql }
     - { name: PostgreSQL, icon: postgresql }
     - { name: Oracle, icon: oracle }
@@ -63,8 +74,9 @@
     - { name: Git, icon: git, core: true }
     - { name: GitHub, icon: github }
     - { name: Docker (Compose), icon: docker, core: true }
-    - { name: Jenkins, icon: jenkins, core: true }
-    - { name: GitHub Actions, icon: githubactions }
+    - { name: Jenkins, icon: jenkins }
+    - { name: GitHub Actions, icon: githubactions, core: true }
+    - { name: CI/CD }
 
 - group: { en: AWS, pt: AWS }
   items:
@@ -74,13 +86,13 @@
 
 - group: { en: Tools, pt: Ferramentas }
   items:
-    - { name: VSCode, icon: vscode, core: true }
-    - { name: IntelliJ, icon: intellij }
+    - { name: VSCode, icon: vscode }
+    - { name: IntelliJ, icon: intellij, core: true }
     - { name: Eclipse, icon: eclipse }
     - { name: Stripe }
     - { name: Unity, icon: unity }
     - { name: Swagger API, icon: swagger }
-    - { name: Postman, icon: postman, core: true }
+    - { name: Postman, icon: postman }
     - { name: Sentry, icon: sentry }
     - { name: Vault, icon: vault }
     - { name: RabbitMQ, icon: rabbitmq }
