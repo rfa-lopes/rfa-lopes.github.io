@@ -1,6 +1,6 @@
 {%- assign _section = page.nav | default: page.collection | default: 'home' -%}
 <header class="site-header">
-  <div class="container nav-bar">
+  <div class="nav-bar">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name }}">
       {%- assign _photo = site.data.profile.photo -%}
       <span class="brand-mark{% if _photo %} has-photo{% endif %}">{% if _photo %}<img src="{{ _photo | relative_url }}" alt="" width="40" height="40" decoding="async">{% else %}{{ site.data.profile.monogram | default: 'RL' }}{% endif %}</span>
@@ -10,7 +10,7 @@
     <nav id="site-nav" class="nav-links" aria-label="Main">
       {%- for item in site.data.nav -%}
       {%- unless item.show == false %}
-      <a href="{{ item.url | relative_url }}"{% if _section == item.key %} aria-current="page"{% endif %}>{% include i18n.html en=item.label.en pt=item.label.pt %}</a>
+      <a href="{{ item.url | relative_url }}"{% if _section == item.key %} aria-current="page"{% endif %}>{% include icon.html name=item.icon %}<span>{% include i18n.html en=item.label.en pt=item.label.pt %}</span></a>
       {%- endunless -%}
       {%- endfor %}
     </nav>

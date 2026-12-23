@@ -18,6 +18,8 @@ admin/
 └── _templates/             ← modelos para copiares (não são publicados)
 ```
 
+A **coluna lateral** (contactos, stack principal, educação, línguas, interesses) é igual em todas as abas e é feita a partir destes mesmos ficheiros: contactos com `hero: true`, skills com `core: true`, o item de educação com a etiqueta `degree`, `languages.yml` e os `interests` do `profile.yml`.
+
 Fora desta pasta: `images/` (imagens, vídeos e logótipos), `tools/check_site.py` (verificador de links) e `README.md` (visão geral do projeto).
 
 As **imagens** ficam na pasta `images/` (na raiz) — ver [`images/README.md`](../images/README.md).
@@ -142,7 +144,7 @@ Cada grupo (AI, Linguagens, Front-end, …) tem uma lista de itens. A **ordem do
 
 | Campo | Para quê |
 |---|---|
-| `core: true` | **Stack principal**: fica destacado nesta página e aparece na secção "Stack principal" da home |
+| `core: true` | **Stack principal**: fica sublinhado nesta página (como no CV) e aparece em "Stack principal" na coluna lateral |
 | `icon: react` | Logótipo do [Devicon](https://devicon.dev) (usa o nome que lá aparece; `variant: plain` se não houver `original`) |
 | `img: /images/icons/x.svg` | Logótipo teu, em vez do Devicon |
 

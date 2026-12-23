@@ -1,0 +1,34 @@
+{%- comment -%}
+  Previous / next item of the same collection, on item pages.
+  Items with `parent:` (e.g. university projects) page through their siblings, not through the timeline.
+{%- endcomment -%}
+{%- assign _col = page.collection -%}
+{%- include sorted.html collection=_col -%}
+{%- if page.parent -%}
+  {%- assign sorted_items = sorted_items | where: 'parent', page.parent -%}
+{%- else -%}
+  {%- assign sorted_items = sorted_items | where_exp: 'i', 'i.parent == nil' -%}
+{%- endif -%}
+{%- for _it in sorted_items -%}{%- if _it.url == page.url -%}{%- assign _idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign _prev_idx = _idx | minus: 1 -%}
+{%- assign _next_idx = _idx | plus: 1 -%}
+{%- assign _above = nil -%}
+{%- if _idx > 0 -%}{%- assign _above = sorted_items[_prev_idx] -%}{%- endif -%}
+{%- assign _below = sorted_items[_next_idx] -%}
+{%- comment -%}
+  Timelines list the most recent first, so "Previous" = the item below (older) and "Next" = the item above (more recent).
+  Hobbies are a plain list: "Previous" = the one before, "Next" = the one after.
+{%- endcomment -%}
+{%- if _col == 'hobbies' -%}
+  {%- assign _prev = _above -%}{%- assign _next = _below -%}
+{%- else -%}
+  {%- assign _prev = _below -%}{%- assign _next = _above -%}
+{%- endif -%}
+<nav class="pager" aria-label="Pagination">
+  {%- if _prev %}
+  <a class="pager-link" href="{{ _prev.url | relative_url }}">{% include icon.html name="chevron-left" %}<span><small>{% include t.html k="previous" %}</small>{% include title.html item=_prev %}</span></a>
+  {%- endif %}
+  {%- if _next %}
+  <a class="pager-link is-next" href="{{ _next.url | relative_url }}"><span><small>{% include t.html k="next" %}</small>{% include title.html item=_next %}</span>{% include icon.html name="chevron-right" %}</a>
+  {%- endif %}
+</nav>

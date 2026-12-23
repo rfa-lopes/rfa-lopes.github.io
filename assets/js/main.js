@@ -21,7 +21,7 @@
   var themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       store('theme', next);
     });
@@ -37,7 +37,31 @@
     }
     navBtn.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target) && !navBtn.contains(e.target)) setNav(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setNav(false); navBtn.focus(); }
+    });
+  }
+
+  /* ---- The name joins the top bar once the gradient band has scrolled away ---- */
+  var header = document.querySelector('.site-header');
+  var band = document.querySelector('.band');
+  if (header && band && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      header.classList.toggle('is-scrolled', !entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '-80px 0px 0px 0px' }).observe(band);
+  } else if (header) {
+    header.classList.add('is-scrolled');
+  }
+
+  /* ---- Sticky sidebar: a short one stops under the bar, a tall one scrolls until its last line shows ---- */
+  var side = document.getElementById('side');
+  if (side && 'ResizeObserver' in window) {
+    var placeSide = function () {
+      root.style.setProperty('--side-top', Math.min(80, window.innerHeight - side.offsetHeight) + 'px');
+    };
+    new ResizeObserver(placeSide).observe(side);
+    window.addEventListener('resize', placeSide);
   }
 
   /* ---- Reveal on scroll ---- */
@@ -99,7 +123,10 @@
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter');
-      filters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      filters.forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       cards.forEach(function (card) {
         var tags = (card.getAttribute('data-tags') || '').split(' ');
         card.hidden = !(f === 'all' || tags.indexOf(f) !== -1);

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Gradient band at the top of every page (the CV header).
+    home    → greeting, name, title | tagline
+    detail  → back link, item title, item subtitle
+    others  → page title (front matter `heading:` = a key of admin/_data/ui.yml) + name and title
+{%- endcomment -%}
+{%- assign _bp = site.data.profile -%}
+<header class="band">
+  {%- if page.layout == 'detail' -%}
+    {%- if page.parent -%}
+      {%- for _pd in site[page.collection] -%}{%- if _pd.slug == page.parent -%}{%- assign _parent_doc = _pd -%}{%- endif -%}{%- endfor -%}
+    {%- endif -%}
+    {%- if _parent_doc %}
+  <a class="back-link" href="{{ _parent_doc.url | relative_url }}">{% include icon.html name="chevron-left" %}{% include title.html item=_parent_doc %}</a>
+    {%- else -%}
+    {%- assign _back_key = 'back_' | append: page.collection %}
+  <a class="back-link" href="{{ '/' | append: page.collection | append: '/' | relative_url }}">{% include icon.html name="chevron-left" %}{% include t.html k=_back_key %}</a>
+    {%- endif %}
+  <h1>{% include title.html item=page %}</h1>
+    {%- if page.subtitle %}
+  <p class="role">{% include i18n.html en=page.subtitle pt=page.subtitle_pt %}</p>
+    {%- endif %}
+  {%- elsif page.nav == 'home' %}
+  <h1><span class="hello">{% include t.html k="hello" %}</span> {{ _bp.name }}</h1>
+  <p class="role">{% include i18n.html en=_bp.title.en pt=_bp.title.pt %} <span class="role-sep">|</span> {% include i18n.html en=_bp.tagline.en pt=_bp.tagline.pt %}</p>
+  {%- else %}
+  <h1>{% include t.html k=page.heading %}</h1>
+  <p class="role">{{ _bp.name }} <span class="role-sep">|</span> {% include i18n.html en=_bp.title.en pt=_bp.title.pt %}</p>
+  {%- endif %}
+</header>

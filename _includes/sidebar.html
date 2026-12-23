@@ -1,0 +1,90 @@
+{%- comment -%}
+  Sand column on the left (the CV sidebar). Each section page leaves out its own block.
+  Item pages show the item's chips and links first. On phones only the home and item blocks are kept.
+{%- endcomment -%}
+<aside class="side" id="side">
+  {%- if page.layout == 'detail' -%}
+  {%- if page.tech %}
+  <section>
+    <h2 class="h">{% include icon.html name="layers" %}<span>{% if page.tech_label %}{% include i18n.html en=page.tech_label pt=page.tech_label_pt %}{% else %}{% include t.html k="tech_stack" %}{% endif %}</span></h2>
+    <ul class="chips">{% for tech in page.tech %}<li>{% if tech.en %}{% include i18n.html en=tech.en pt=tech.pt %}{% else %}{{ tech }}{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {%- endif -%}
+  {%- if page.links %}
+  <section>
+    {% include heading.html icon="link" k="links" %}
+    <ul class="list list--small">
+      {%- for l in page.links %}
+      <li><a class="row" href="{{ l.url }}" target="_blank" rel="noopener"><span class="row-text">{% include i18n.html en=l.label pt=l.label_pt %}</span>{% include icon.html name="external" class="row-go" %}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif -%}
+  {%- endif -%}
+
+  {%- if page.nav != 'contacts' %}
+  <section class="side-common">
+    {% include heading.html icon="map-pin" k="contacts_title" %}
+    <ul class="contacts">
+      {%- for c in site.data.contacts -%}
+      {%- if c.show != false -%}
+      {%- if c.url == nil or c.url == '' %}
+      <li>{% include icon.html name=c.icon %}<span>{{ c.value }}</span></li>
+      {%- elsif c.hero %}
+      <li>{% include icon.html name=c.icon %}<a href="{{ c.url }}"{% unless c.url contains 'mailto:' or c.url contains 'tel:' %} target="_blank" rel="noopener"{% endunless %}>{{ c.value }}</a></li>
+      {%- endif -%}
+      {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif -%}
+
+  {%- if page.layout != 'detail' -%}
+  {%- if page.nav != 'skills' %}
+  <section class="side-common">
+    {% include heading.html icon="code" k="home_stack" %}
+    <p class="side-note">{% include t.html k="home_stack_sub" %}</p>
+    <ul class="skills">
+      {%- for g in site.data.skills -%}
+      {%- for s in g.items -%}
+      {%- if s.core %}{% include skill.html s=s %}{% endif -%}
+      {%- endfor -%}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif -%}
+  {%- if page.nav != 'education' %}
+  <section class="side-common">
+    {% include heading.html icon="grad" k="education_title" %}
+    {%- for e in site.education -%}
+    {%- if e.tags contains 'degree' %}
+    <a class="edu" href="{{ e.url | relative_url }}">
+      <strong>{% include title.html item=e %}</strong>
+      <span>{% include i18n.html en=e.subtitle pt=e.subtitle_pt %}, {% include period.html start=e.start end=e.end %}</span>
+      {%- assign _eh = e.highlights | first -%}
+      {%- if _eh %}<small>{% include i18n.html en=_eh.en pt=_eh.pt %}</small>{% endif %}
+    </a>
+    {%- endif -%}
+    {%- endfor %}
+  </section>
+  {%- endif -%}
+  {%- if page.nav != 'languages' %}
+  <section class="side-common">
+    {% include heading.html icon="lang" k="languages_title" %}
+    <ul class="langs">
+      {%- for l in site.data.languages %}
+      <li><b>{% include i18n.html en=l.name.en pt=l.name.pt %}</b><span>{% if l.cefr %}{{ l.cefr }}{% else %}{% include i18n.html en=l.level.en pt=l.level.pt %}{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  <section class="side-common">
+    {% include heading.html icon="compass" k="home_interests" %}
+    <ul class="interests">
+      {%- for i in site.data.profile.interests %}
+      <li>{% include i18n.html en=i.en pt=i.pt %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</aside>

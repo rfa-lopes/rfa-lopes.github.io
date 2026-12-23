@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 {% include head.html %}
-<body class="page-{{ page.nav | default: page.collection | default: 'home' }}">
+{%- if page.layout == 'detail' -%}{%- assign _view = 'detail' -%}{%- elsif page.nav == 'home' -%}{%- assign _view = 'home' -%}{%- else -%}{%- assign _view = 'section' -%}{%- endif %}
+<body class="page-{{ page.nav | default: page.collection | default: 'home' }} view-{{ _view }}">
   <a class="skip-link" href="#main">{% include t.html k="skip" %}</a>
   {% include header.html %}
 
-  <main id="main">
-    {{ content }}
+  {%- comment -%} Same structure as the printed CV: gradient band · round photo · sand sidebar · white column {%- endcomment %}
+  <main id="main" class="sheet">
+    {% include band.html %}
+    <div class="cols">
+      <div class="photo"><img src="{{ site.data.profile.photo | relative_url }}" alt="{{ site.data.profile.name }}" width="380" height="380" fetchpriority="high"></div>
+      <div class="content">
+        {{ content }}
+      </div>
+      {% include sidebar.html %}
+      {% if _view == 'detail' %}{% include pager.html %}{% endif %}
+    </div>
   </main>
 
   {% include footer.html %}

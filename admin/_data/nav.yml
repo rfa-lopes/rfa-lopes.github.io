@@ -20,7 +20,7 @@
 
 - key: education
   url: /education/
-  icon: book
+  icon: grad
   label: { en: Education, pt: Educação }
   desc:
     en: Degree, thesis, courses and the projects built along the way.
@@ -47,7 +47,7 @@
 
 - key: languages
   url: /languages/
-  icon: globe
+  icon: lang
   label: { en: Languages, pt: Línguas }
   desc:
     en: The languages I speak.

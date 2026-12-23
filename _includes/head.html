@@ -9,7 +9,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="light dark">
 
   <title>{{ _page_title }}</title>
   <meta name="description" content="{{ _page_desc | escape }}">
@@ -29,17 +29,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
   <script>
-    /* Apply saved theme/language before first paint (no flash). Dark + English by default; PT for Portuguese browsers. */
+    /* Apply saved theme/language before first paint (no flash). Light (the CV colours) + English by default; PT for Portuguese browsers. */
     (function () {
       var d = document.documentElement, l, t;
       try { l = localStorage.getItem('lang'); t = localStorage.getItem('theme'); } catch (e) {}
       if (l !== 'en' && l !== 'pt') l = ((navigator.language || 'en').toLowerCase().indexOf('pt') === 0) ? 'pt' : 'en';
       d.setAttribute('data-lang', l); d.lang = l;
-      d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      d.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
       d.classList.add('js');
     })();
   </script>

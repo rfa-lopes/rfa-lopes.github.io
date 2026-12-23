@@ -35,7 +35,7 @@ summary:
     Engineer na Siemens (Smart Infrastructure), a trabalhar em dashboards de
     monitorização de edifícios e em integrações de sistemas.
 
-# Short list shown under the hero (add, remove or reorder freely)
+# Short list shown under the summary (add, remove or reorder freely)
 highlights:
   - value: "90%"
     label:
@@ -50,7 +50,7 @@ highlights:
       en: companies & organisations — Corkified, Hockeyfy, Hamus, Siemens, Card4B
       pt: empresas e organizações — Corkified, Hockeyfy, Hamus, Siemens, Card4B
 
-# Personal interests (home page)
+# Personal interests (sidebar)
 interests:
   - { en: Back-end / DevOps, pt: Back-end / DevOps }
   - { en: Software Architecture, pt: Arquitetura de Software }

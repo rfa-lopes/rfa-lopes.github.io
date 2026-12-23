@@ -1,24 +1,29 @@
 {%- comment -%}
-  Vertical timeline for a collection (experience or education).
+  Vertical timeline for a collection (experience or education), drawn like the one in the CV:
+  filled dot = ongoing, hollow dot = finished.
   {% include timeline.html collection="experience" tracks=true %}
 
   tracks=true  → items have `track: employee | own`; the ones not in the active track are collapsed to their title
                  (the switch lives in experience.html; the behaviour in assets/js/main.js)
+  limit=3      → only the first items (home page)
 {%- endcomment -%}
 {%- include sorted.html collection=include.collection -%}
 {%- assign sorted_items = sorted_items | where_exp: 'i', 'i.parent == nil' -%}
+{%- assign _limit = include.limit | default: 1000 -%}
 <ol class="timeline"{% if include.tracks %} id="timeline" data-active="employee"{% endif %}>
-{%- for item in sorted_items -%}
+{%- for item in sorted_items limit: _limit -%}
   {%- assign _end = item.end | append: '' -%}
   {%- assign _track = item.track | default: 'employee' -%}
   <li class="tl-item reveal{% if include.tracks and _track != 'employee' %} is-compact{% endif %}"{% if include.tracks %} data-track="{{ _track }}"{% endif %}{% if _end == '' %} data-current{% endif %}>
-    <div class="tl-date">{% include period.html start=item.start end=item.end %}</div>
     <span class="tl-dot" aria-hidden="true"></span>
     <a class="tl-card" href="{{ item.url | relative_url }}">
-      {% include media.html item=item class="tl-media" %}
+      {% include media.html item=item class="app-icon tl-media" %}
       <div class="tl-body">
-        <div class="tl-fold"><div class="tl-fold-in"><div class="tags">{% include tags.html tags=item.tags %}</div></div></div>
-        <h3 class="tl-title">{% include title.html item=item %}</h3>
+        <div class="tl-head">
+          <h3 class="tl-title">{% include title.html item=item %}</h3>
+          <div class="tags">{% include tags.html tags=item.tags %}</div>
+          <span class="tl-date">{% include period.html start=item.start end=item.end %}</span>
+        </div>
         <div class="tl-fold"><div class="tl-fold-in">
           {%- if item.subtitle %}
           <p class="tl-sub">{% include i18n.html en=item.subtitle pt=item.subtitle_pt %}{% if item.location and item.location != '' %} · {{ item.location }}{% endif %}</p>
@@ -27,7 +32,7 @@
           {%- if item.tech %}
           <ul class="chips">{% for tech in item.tech limit: 6 %}<li>{% if tech.en %}{% include i18n.html en=tech.en pt=tech.pt %}{% else %}{{ tech }}{% endif %}</li>{% endfor %}{% if item.tech.size > 6 %}<li class="chip-more">+{{ item.tech.size | minus: 6 }}</li>{% endif %}</ul>
           {%- endif %}
-          <span class="tl-more">{% include t.html k="view_details" %} {% include icon.html name="arrow-right" %}</span>
+          <span class="more">{% include t.html k="view_details" %}{% include icon.html name="chevron-right" %}</span>
         </div></div>
       </div>
     </a>
