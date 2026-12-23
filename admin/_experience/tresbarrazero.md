@@ -5,7 +5,7 @@ subtitle: Founder · Custom websites and software
 subtitle_pt: Founder · Websites e software à medida
 track: own                     # own = projeto/negócio próprio
 tags: [business]               # own business
-start: "2026"                  # "YYYY" ou "YYYY-MM", sempre entre aspas — TODO: acrescentar o mês
+start: "2026-11"               # "YYYY" ou "YYYY-MM", sempre entre aspas
 end: ""                        # vazio = ainda a decorrer
 location: ""
 cover: /images/experience/tresbarrazero/logo.svg
