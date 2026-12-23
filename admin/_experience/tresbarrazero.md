@@ -1,8 +1,8 @@
 ---
 title: "3/0"
 title_pt: "3/0"
-subtitle: tresbarrazero · Custom websites and software
-subtitle_pt: tresbarrazero · Websites e software à medida
+subtitle: Founder · Custom websites and software
+subtitle_pt: Founder · Websites e software à medida
 track: own                     # own = projeto/negócio próprio
 tags: [business]               # own business
 start: "2026"                  # "YYYY" ou "YYYY-MM", sempre entre aspas — TODO: acrescentar o mês
